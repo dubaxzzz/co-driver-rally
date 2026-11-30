@@ -6,6 +6,8 @@ import { joinScreen, lobbyScreen, menuScreen, playScreen, settingsScreen, type S
 import './audio/AudioEngine';
 import { championshipScreen, dailyScreen, limitedScreen } from './ui/events';
 import { eventCtx } from './events/context';
+import { account } from './account/account';
+import { openAccountDialog } from './ui/account';
 
 /**
  * Hash router: #/ menu · #/create lobby · #/join/CODE · #/garage ·
@@ -144,6 +146,11 @@ async function boot() {
 }
 
 void boot();
+
+// accounts: restore the login, and the first time ask: log in, sign up or play as a guest
+void account.init().then(() => {
+  if (account.state.enabled && account.state.mode === 'none') openAccountDialog('welcome');
+});
 
 if (progressWasReset) {
   const msg = progressWasReset === 'week'

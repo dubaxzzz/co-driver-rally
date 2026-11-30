@@ -1,3 +1,5 @@
+import { accountsEnabled } from '../account/config';
+import { accountChip, accountControls } from './account';
 import {
   ROOM_CODE_LENGTH,
   STAGE_DEFS,
@@ -80,6 +82,7 @@ export function menuScreen(nav: Nav): Screen {
     h('div', { class: 'mm-vignette' }),
     h('header', { class: 'mm-top' },
       h('div', { class: 'mm-top-right' },
+        accountChip(),
         h('span', { class: 'mm-status', 'data-testid': 'conn-status' }, status.el),
         h('span', { class: 'mm-bank', 'data-testid': 'menu-money' }, money(save.money)),
       ),
@@ -586,6 +589,9 @@ export function settingsScreen(nav: Nav): Screen {
           row('Quality', 'Low: no shadows, fewer trees – for older laptops', seg('quality', [['high', 'High'], ['low', 'Low']])),
           row('Speed units', 'Shown on the dashboards and HUD', seg('units', [['kmh', 'km/h'], ['mph', 'mph']])),
         ),
+        ...(accountsEnabled ? [section('Account',
+          row('Log in to save your progress', 'A logged-in account keeps its progress on any device and is not reset every week. Guests are saved on this device and reset every week.', accountControls()),
+        )] : []),
         section('Codes',
           row('Redeem a code', 'Codes give limited rewards: they stop working on an end date, can be used once, and most rewards run out after a few hours.', h('div', { class: 'chip-row' }, codeInput, redeemBtn)),
           row('Active now', '', perkList),

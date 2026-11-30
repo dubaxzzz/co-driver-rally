@@ -164,6 +164,23 @@ There are no keyboard shortcuts for the car's switches – you reach out and cli
 - A live **+/− seconds** next to the timer shows how far ahead or behind your best you are at that point of the stage.
 - **No trees and no animals** (no fallen trees or herds on the road), so every run is the same and comparable with your ghost.
 
+## Accounts (Supabase): log in or play as a guest
+
+With accounts switched on, the first visit asks: **Log in**, **Create an account** or **Play as guest**.
+
+- **Logged in:** your progress (money, cars, upgrades, paint, championship, codes, your Daily / event times) is **saved to your account** a few seconds after every change and follows you to any device. A logged-in account is **not reset** by the weekly or update wipe.
+- **Guest:** as before – saved on the device and reset every week. If a guest logs in and the account already has progress, the game asks which to keep.
+- No accounts set up? The game works exactly as before, with no login button.
+
+**Setting it up (once):**
+1. Create a free project at [supabase.com](https://supabase.com).
+2. *SQL Editor → New query*: paste `supabase/schema.sql` and run it (makes the profiles and saves tables and locks them so each player can only reach their own save).
+3. *Authentication → Providers*: keep **Email** on. (Optional: turn off *Confirm email* so new accounts can play at once.)
+4. *Project Settings → API*: copy the **Project URL** and the **anon public** key.
+5. In Render, add the environment variables `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`, then redeploy (they are read when the game is built). The anon key is meant to be public; the tables are protected by row-level security.
+
+Tested with `npm run test:cloudsave`.
+
 ## Paint, wheels and codes
 
 - **Paint and wheels cost money** (Garage → Paint). The first paint and the first wheels are free. Paints are $2,500–$4,000; wheels $3,000–$8,000 (Soft Compound has +6% grip). Tap an item to buy and use it.
@@ -216,7 +233,15 @@ under Play; the card shows how long is left.
 - Gold / silver / bronze target times pay $4,000 / $2,000 / $1,000 (a better medal later
   pays the difference) plus $200 for the first finish of the day. Retry as often as you like.
 - The server forces today's stage and keeps a leaderboard from its own timing
-  (saved to `data/leaderboards.json` – set `DATA_DIR` to a folder that survives restarts – and kept for 60 days; the previous day / event shows under the current board).
+  (kept for 60 days; the previous day / event shows under the current board). **Saving the times:**
+  the server writes them to `data/leaderboards.json` (set `DATA_DIR` for another folder), but on
+  Render's **free plan the disk is wiped on every restart**, so also set up the free online store:
+  create a database at [upstash.com](https://upstash.com) (Redis), copy its *REST URL* and *REST
+  token*, and add them to the Render service as the environment variables
+  `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`, then redeploy. The server then saves
+  every time there and loads it back on start, so nothing is lost. Your own best time for each
+  daily / event is also saved on your device (it survives updates and the weekly reset) and always
+  shows on your leaderboard.
 
 ## Rivers, bridges and roadside detail
 

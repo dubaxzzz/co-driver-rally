@@ -27,6 +27,11 @@ export function applyProgressReset(): 'update' | 'week' | null {
     const newWeek = storedWeek !== null && storedWeek !== week;
     localStorage.setItem(WEEK_KEY, week);
     if (!newBuild && !newWeek) return null;
+    // a logged-in account keeps its progress: no weekly or update wipe (guests are reset as before)
+    if (localStorage.getItem('cdr.keepProgress') === '1') {
+      localStorage.setItem(BUILD_KEY, BUILD_ID);
+      return null;
+    }
     const hadProgress = PROGRESS_KEYS.some((k) => localStorage.getItem(k) !== null);
     PROGRESS_KEYS.forEach((k) => localStorage.removeItem(k));
     localStorage.removeItem('cdr.progressEpoch');
