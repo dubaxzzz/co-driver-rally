@@ -174,7 +174,7 @@ With accounts switched on, the first visit asks: **Log in**, **Create an account
 
 **Setting it up (once):**
 1. Create a free project at [supabase.com](https://supabase.com).
-2. *SQL Editor → New query*: paste `supabase/schema.sql` and run it (makes the profiles and saves tables and locks them so each player can only reach their own save).
+2. *SQL Editor → New query*: open the file `supabase/schema.sql` in a text editor, **copy everything inside it** (not the file name) and paste that into the query box, then press **Run**. It makes the profiles and saves tables and locks them so each player can only reach their own save.
 3. *Authentication → Providers*: keep **Email** on. (Optional: turn off *Confirm email* so new accounts can play at once.)
 4. *Project Settings → API*: copy the **Project URL** and the **anon public** key.
 5. In Render, add the environment variables `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`, then redeploy (they are read when the game is built). The anon key is meant to be public; the tables are protected by row-level security.
